@@ -1,0 +1,1 @@
+# gadgetmy-shop
