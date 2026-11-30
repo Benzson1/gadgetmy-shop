@@ -12,7 +12,7 @@ from starlette.middleware.sessions import SessionMiddleware  # noqa: E402
 
 from app import models  # noqa: E402,F401  (registers models on Base.metadata)
 from app.db import Base, engine  # noqa: E402
-from app.routers import health  # noqa: E402
+from app.routers import health, products  # noqa: E402
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO").upper(),
@@ -30,6 +30,7 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(title="GadgetMY Shop")
 app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY)
 app.include_router(health.router)
+app.include_router(products.router)
 app.mount("/shop", StaticFiles(directory="static/shop", html=True), name="shop")
 app.mount("/admin", StaticFiles(directory="static/admin", html=True), name="admin")
 

@@ -22,6 +22,15 @@ uvicorn app.main:app --reload
 
 By default data is stored in SQLite at `./app.db`. Set `DATABASE_URL` to use Postgres in production.
 
+### Demo data
+
+```bash
+python -m scripts.seed
+```
+
+Adds 8 gadget products (4 of them low on stock) to the database in `DATABASE_URL`.
+Safe to re-run: existing SKUs are skipped.
+
 ## Run tests
 
 ```bash
